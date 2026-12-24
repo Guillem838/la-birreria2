@@ -2,7 +2,7 @@
 //   pàgina i configuració   sempre de la xarxa; la còpia només serveix sense connexió
 //   codi i estils (amb el resum al nom)   de la còpia: si canvien, canvia el nom
 //   dibuixos i sons   de la còpia, i es renoven per sota per al proper cop
-const CAU = 'birreria-1';
+const CAU = 'birreria-2';
 const MAX = 400;
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -24,7 +24,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || url.origin !== self.location.origin || req.headers.has('range')) return;
   const file = url.pathname.slice(url.pathname.lastIndexOf('/') + 1);
   const hashed = /-[\w-]{8}\.(js|css|woff2)$/.test(file);
-  const art = /\.(webp|png|jpg|jpeg|mp3|ogg|woff2|mp4)$/.test(file);
+  const art = /\.(webp|png|jpg|jpeg|mp3|ogg|wav|woff2|mp4)$/.test(file);
   if (!hashed && !art) {
     e.respondWith(fetch(req).then((res) => { e.waitUntil(keep(req, res.clone())); return res; }).catch(async () => (await caches.match(req, { ignoreSearch: true })) || Response.error()));
     return;
