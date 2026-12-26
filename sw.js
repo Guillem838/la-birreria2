@@ -2,7 +2,7 @@
 //   pàgina i configuració   sempre de la xarxa; la còpia només serveix sense connexió
 //   codi i estils (amb el resum al nom)   de la còpia: si canvien, canvia el nom
 //   dibuixos i sons   de la còpia, i es renoven per sota per al proper cop
-const CAU = 'birreria-2';
+const CAU = 'birreria-3';
 const MAX = 400;
 
 self.addEventListener('install', () => self.skipWaiting());
